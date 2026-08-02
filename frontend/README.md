@@ -6,7 +6,7 @@ Financial Analysis Copilot for Organizations — Frontend application.
 
 | Layer           | Technology                      |
 | --------------- | ------------------------------- |
-| Framework       | Next.js 14 (App Router)         |
+| Framework       | Next.js 16 (App Router)         |
 | Language        | TypeScript                      |
 | Styling         | Tailwind CSS + shadcn/ui        |
 | Icons           | lucide-react                    |
@@ -43,7 +43,7 @@ The app will be available at http://localhost:3000.
 | `npm run dev`          | `next dev`                         | Start development server with hot-reload |
 | `npm run build`        | `next build`                       | Production build                         |
 | `npm run start`        | `next start`                       | Serve the production build locally       |
-| `npm run lint`         | `next lint`                        | Run ESLint                               |
+| `npm run lint`         | `eslint .`                         | Run ESLint                               |
 | `npm run type-check`   | `tsc --noEmit`                     | TypeScript validation without emit       |
 | `npm run format`       | `prettier --write .`               | Auto-format all source files             |
 | `npm run format:check` | `prettier --check .`               | Check formatting (used in CI)            |
@@ -106,7 +106,7 @@ frontend/
 ├── .prettierrc                # Prettier configuration
 ├── Dockerfile.frontend        # Multi-stage Docker build
 ├── Makefile                   # Docker/Compose helper targets
-├── next.config.ts             # Next.js configuration
+├── next.config.mjs            # Next.js configuration
 ├── tailwind.config.ts         # Tailwind CSS configuration
 └── tsconfig.json              # TypeScript configuration
 ```
