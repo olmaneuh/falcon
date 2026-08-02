@@ -24,8 +24,10 @@ export function CitationChip({ citation, index }: CitationChipProps) {
         }
       }}
       className={cn(
-        'bg-muted rounded-md px-2 py-1 text-xs cursor-pointer border border-border',
-        'hover:border-primary transition-colors inline-block',
+        'rounded-full px-2.5 py-1 text-xs cursor-pointer',
+        'bg-slate-100 text-slate-600 hover:bg-slate-200',
+        'dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700',
+        'transition-colors inline-block',
       )}
     >
       {!expanded ? (
@@ -43,7 +45,7 @@ export function CitationChip({ citation, index }: CitationChipProps) {
               — p.{citation.page}, {citation.section}
             </span>
           </div>
-          <blockquote className="border-l-2 border-primary pl-2 italic text-muted-foreground">
+          <blockquote className="border-l-2 border-[#D4AF37] pl-4 italic text-muted-foreground">
             &ldquo;{citation.paragraphQuote}&rdquo;
           </blockquote>
         </div>

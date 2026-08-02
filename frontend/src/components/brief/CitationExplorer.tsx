@@ -50,7 +50,7 @@ export function CitationExplorer({ claim }: CitationExplorerProps) {
           </p>
 
           {/* Paragraph quote */}
-          <blockquote className="text-xs italic text-muted-foreground border-l-2 border-primary/60 pl-3 leading-relaxed">
+          <blockquote className="text-xs italic text-muted-foreground border-l-2 border-[#D4AF37] pl-4 leading-relaxed">
             &ldquo;{citation.paragraphQuote}&rdquo;
           </blockquote>
         </div>
