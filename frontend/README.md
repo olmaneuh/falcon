@@ -4,14 +4,15 @@ Financial Analysis Copilot for Organizations — Frontend application.
 
 ## Stack
 
-| Layer           | Technology                      |
-| --------------- | ------------------------------- |
-| Framework       | Next.js 16 (App Router)         |
-| Language        | TypeScript                      |
-| Styling         | Tailwind CSS + shadcn/ui        |
-| Icons           | lucide-react                    |
-| Theme           | next-themes (dark mode default) |
-| Package Manager | npm                             |
+| Layer           | Technology                                   |
+| --------------- | --------------------------------------------- |
+| Framework       | Next.js 16 (App Router)                      |
+| Language        | TypeScript                                   |
+| Styling         | Tailwind CSS + shadcn/ui                     |
+| Typography      | Inter (sans) + JetBrains Mono (numeric/mono) |
+| Icons           | lucide-react                                 |
+| Theme           | next-themes (dark mode default)              |
+| Package Manager | npm                                           |
 
 ## Quick Start
 
@@ -110,6 +111,10 @@ frontend/
 ├── tailwind.config.ts         # Tailwind CSS configuration
 └── tsconfig.json              # TypeScript configuration
 ```
+
+## Styling & Brand
+
+The FALCON brand and UI rules (color palette, typography, component treatment) are defined in [`style-guide.md`](./style-guide.md). The palette is implemented as CSS variables in `src/app/globals.css` and mapped to Tailwind tokens in `tailwind.config.ts` — update the values there rather than hardcoding brand colors in individual components.
 
 ## Routing
 
