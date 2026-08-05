@@ -1,7 +1,6 @@
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { ThemeToggle } from '@/components/layout/ThemeToggle';
 import { NavLinks } from '@/components/layout/NavLinks';
-import { DebugButton } from '@/components/layout/DebugButton';
 import { Logo } from '@/components/icons/Logo';
 
 export function Navbar() {
@@ -22,7 +21,6 @@ export function Navbar() {
         {/* Right-side controls */}
         <div className="flex items-center gap-1 shrink-0">
           <ThemeToggle />
-          <DebugButton />
         </div>
       </header>
     </TooltipProvider>
