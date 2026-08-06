@@ -9,8 +9,8 @@ export function Navbar() {
       <header className="h-14 flex items-center px-4 gap-6 bg-background border-b border-border shrink-0">
         {/* Logo */}
         <div className="flex items-center gap-2 shrink-0">
-          <Logo className="h-10 w-10" />
-          <span className="font-bold text-2xl uppercase text-primary select-none mt-2">FALCON</span>
+          <Logo className="h-10 w-10 dark:[&_.fill-primary]:fill-foreground dark:[&_.fill-accent]:fill-foreground" />
+          <span className="font-bold text-2xl uppercase text-primary dark:text-foreground select-none mt-2">FALCON</span>
         </div>
 
         {/* NavLinks */}
