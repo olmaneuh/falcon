@@ -8,7 +8,7 @@ import { UploadZone } from '@/components/documents/UploadZone';
 import { useDocumentIngestion } from '@/hooks/useDocumentIngestion';
 
 export function Sidebar() {
-  const { documents, addDocuments, removeDocument } = useDocumentIngestion();
+  const { documents, addDocuments } = useDocumentIngestion();
   const readyCount = documents.filter((d) => d.status === 'ready').length;
 
   return (
@@ -33,7 +33,7 @@ export function Sidebar() {
         ) : (
           <div className="p-3 flex flex-col gap-2">
             {documents.map((doc) => (
-              <DocumentCard key={doc.id} document={doc} onDelete={removeDocument} />
+              <DocumentCard key={doc.id} document={doc} />
             ))}
           </div>
         )}

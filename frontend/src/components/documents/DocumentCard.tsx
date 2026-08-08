@@ -1,15 +1,13 @@
 'use client';
 
-import { CheckCircle2, FileText, Loader2, X } from 'lucide-react';
+import { CheckCircle2, FileText, Loader2 } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
 import { cn } from '@/lib/utils';
 import type { FinancialDocument, IngestionStatus } from '@/lib/types';
 
 interface DocumentCardProps {
   document: FinancialDocument;
-  onDelete: (id: string) => void;
 }
 
 function formatFileSize(bytes: number): string {
@@ -52,12 +50,12 @@ const STATUS_CONFIG: Record<
   },
 };
 
-export function DocumentCard({ document, onDelete }: DocumentCardProps) {
+export function DocumentCard({ document }: DocumentCardProps) {
   const config = STATUS_CONFIG[document.status];
 
   return (
-    <div className="group relative rounded-md border border-border bg-muted/50 p-2.5 flex flex-col gap-2">
-      {/* Top row: icon + name + size + delete */}
+    <div className="rounded-md border border-border bg-muted/50 p-2.5 flex flex-col gap-2">
+      {/* Top row: icon + name + size */}
       <div className="flex items-start gap-2">
         <FileText className="h-4 w-4 shrink-0 text-muted-foreground mt-0.5" />
         <div className="flex-1 min-w-0">
@@ -66,15 +64,6 @@ export function DocumentCard({ document, onDelete }: DocumentCardProps) {
           </p>
           <p className="text-xs text-muted-foreground">{formatFileSize(document.fileSize)}</p>
         </div>
-        <Button
-          variant="ghost"
-          size="icon"
-          className="h-5 w-5 opacity-0 group-hover:opacity-100 transition-opacity shrink-0 -mt-0.5 -mr-0.5"
-          onClick={() => onDelete(document.id)}
-          aria-label={`Remove ${document.filename}`}
-        >
-          <X className="h-3 w-3" />
-        </Button>
       </div>
 
       {/* Status badge */}
