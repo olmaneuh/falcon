@@ -14,7 +14,7 @@ export function Sidebar() {
   return (
     <aside className="w-72 shrink-0 flex flex-col border-r border-border bg-muted/80 overflow-hidden">
       {/* Header */}
-      <div className="h-14 flex items-center px-4 gap-2 border-b border-border shrink-0">
+      <div className="h-20 flex items-center px-4 gap-2 border-b border-border shrink-0">
         <span className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
           Active Context
         </span>
@@ -40,7 +40,7 @@ export function Sidebar() {
       </ScrollArea>
 
       {/* Upload footer */}
-      <div className="p-3 border-t border-border shrink-0">
+      <div className="p-4 border-t border-border shrink-0">
         <UploadZone onFilesSelected={addDocuments} />
       </div>
     </aside>

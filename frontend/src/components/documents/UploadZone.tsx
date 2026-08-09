@@ -55,7 +55,7 @@ export function UploadZone({ onFilesSelected }: UploadZoneProps) {
       tabIndex={0}
       aria-label="Upload PDF files"
       className={cn(
-        'h-24 flex flex-col items-center justify-center gap-1 rounded-md border border-dashed transition-colors cursor-pointer select-none',
+        'h-20 flex flex-col items-center justify-center gap-1 rounded-md border border-dashed transition-colors cursor-pointer select-none',
         isDragging
           ? 'border-primary bg-primary/5 text-primary'
           : 'border-border text-muted-foreground hover:border-primary/50 hover:text-foreground',
