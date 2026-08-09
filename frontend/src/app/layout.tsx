@@ -3,8 +3,10 @@ import { Inter, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 import { ThemeProvider } from '@/components/providers/ThemeProvider';
 import { DebugPanelProvider } from '@/contexts/DebugPanelContext';
+import { SidebarProvider } from '@/contexts/SidebarContext';
 import { Navbar } from '@/components/layout/Navbar';
 import { Sidebar } from '@/components/layout/Sidebar';
+import { MobileSidebar } from '@/components/layout/MobileSidebar';
 import { RetrievalDebugPanel } from '@/components/debug/RetrievalDebugPanel';
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-sans' });
@@ -29,16 +31,19 @@ export default function RootLayout({
     >
       <body className="antialiased bg-background text-foreground">
         <ThemeProvider>
-          <DebugPanelProvider>
-            <div className="flex flex-col h-screen">
-              <Navbar />
-              <div className="flex flex-1 overflow-hidden">
-                <Sidebar />
-                <main className="flex-1 overflow-auto">{children}</main>
+          <SidebarProvider>
+            <DebugPanelProvider>
+              <div className="flex flex-col h-screen">
+                <Navbar />
+                <div className="flex flex-1 overflow-hidden">
+                  <Sidebar />
+                  <main className="flex-1 overflow-auto">{children}</main>
+                </div>
               </div>
-            </div>
-            <RetrievalDebugPanel />
-          </DebugPanelProvider>
+              <MobileSidebar />
+              <RetrievalDebugPanel />
+            </DebugPanelProvider>
+          </SidebarProvider>
         </ThemeProvider>
       </body>
     </html>

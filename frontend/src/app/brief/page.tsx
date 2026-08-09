@@ -12,21 +12,21 @@ export default function BriefPage() {
   return (
     <div className="flex flex-col h-full">
       {/* Page header */}
-      <div className="border-b border-border px-6 py-4 flex items-center justify-between shrink-0">
-        <div>
-          <h1 className="text-lg font-semibold">Intelligence Brief</h1>
-          <p className="text-muted-foreground text-sm mt-0.5">
+      <div className="border-b border-border px-4 sm:px-6 py-3 sm:py-4 flex items-center justify-between gap-3 shrink-0">
+        <div className="min-w-0">
+          <h1 className="text-lg font-semibold truncate">Intelligence Brief</h1>
+          <p className="text-muted-foreground text-sm mt-0.5 truncate sm:whitespace-normal">
             AI-generated executive analysis from your documents
           </p>
         </div>
 
-        <Button onClick={generate} disabled={state === 'generating'}>
+        <Button onClick={generate} disabled={state === 'generating'} className="shrink-0">
           {state === 'generating' ? (
             <Loader2 className="h-4 w-4 animate-spin" />
           ) : (
             <Zap className="h-4 w-4" />
           )}
-          Generate Intelligence Brief
+          <span className="hidden sm:inline">Generate Intelligence Brief</span>
         </Button>
       </div>
 

@@ -27,21 +27,24 @@ export function RetrievalDebugPanel() {
         if (!open) close();
       }}
     >
-      <SheetContent side="right" className="w-[480px] sm:w-[540px] p-0 flex flex-col">
-        <SheetHeader className="px-6 py-4 border-b border-border shrink-0">
+      <SheetContent
+        side="right"
+        className="w-[90vw] sm:w-[420px] md:w-[480px] lg:w-[540px] p-0 flex flex-col"
+      >
+        <SheetHeader className="px-4 py-3 sm:px-6 sm:py-4 border-b border-border shrink-0">
           <SheetTitle>Retrieval Debug</SheetTitle>
           <SheetDescription>Last query internals</SheetDescription>
         </SheetHeader>
 
         {debugData === null ? (
-          <div className="flex-1 flex items-center justify-center px-6">
+          <div className="flex-1 flex items-center justify-center px-4 sm:px-6">
             <p className="text-sm text-muted-foreground text-center">
               Submit a question to see debug data
             </p>
           </div>
         ) : (
           <ScrollArea className="flex-1">
-            <div className="px-6 py-4 space-y-6">
+            <div className="px-4 py-3 sm:px-6 sm:py-4 space-y-6">
               {/* Section 1 — Retrieved Chunks */}
               <section className="space-y-3">
                 <h3 className="text-sm font-semibold">Retrieved Chunks</h3>
@@ -65,9 +68,12 @@ export function RetrievalDebugPanel() {
               {/* Section 3 — LLM Prompt */}
               <section className="space-y-3">
                 <h3 className="text-sm font-semibold">LLM Prompt</h3>
-                <div className="flex items-center gap-2">
-                  <span className="text-xs text-muted-foreground">Query:</span>
-                  <Badge variant="secondary" className="text-xs font-normal truncate max-w-[320px]">
+                <div className="flex items-center gap-2 min-w-0">
+                  <span className="text-xs text-muted-foreground shrink-0">Query:</span>
+                  <Badge
+                    variant="secondary"
+                    className="text-xs font-normal truncate max-w-[180px] sm:max-w-[260px]"
+                  >
                     {debugData.query}
                   </Badge>
                 </div>

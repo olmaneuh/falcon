@@ -12,7 +12,7 @@ interface BriefDashboardProps {
 
 export function BriefDashboard({ brief }: BriefDashboardProps) {
   return (
-    <div className="flex flex-col gap-6 p-6 overflow-y-auto">
+    <div className="flex flex-col gap-4 sm:gap-6 p-4 sm:p-6 overflow-y-auto">
       <SnapshotSection brief={brief} />
       <QuarterSummarySection bulletPoints={brief.quarterSummary} />
       <KeyMetricsSection metrics={brief.keyMetrics} />
