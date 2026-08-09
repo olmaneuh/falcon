@@ -33,7 +33,12 @@ export function CitationExplorer({ claim }: CitationExplorerProps) {
         </span>
       </PopoverTrigger>
 
-      <PopoverContent className="w-80" align="start" side="top">
+      <PopoverContent
+        className="w-[calc(100vw-2rem)] sm:w-80"
+        align="start"
+        side="top"
+        collisionPadding={16}
+      >
         <div className="flex flex-col gap-3">
           {/* Header */}
           <div className="flex items-center gap-2 text-xs font-semibold text-muted-foreground uppercase tracking-wide">
