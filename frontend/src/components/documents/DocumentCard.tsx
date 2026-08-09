@@ -23,21 +23,19 @@ const STATUS_CONFIG: Record<
   uploaded: {
     label: 'Uploaded',
     className:
-      'bg-blue-100 text-blue-700 border-blue-200 dark:bg-blue-950 dark:text-blue-300 dark:border-blue-800',
-    icon: <span className="h-1.5 w-1.5 rounded-full bg-blue-500 animate-pulse inline-block" />,
+      'bg-slate-100 text-slate-600 border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700',
+    icon: <span className="h-1.5 w-1.5 rounded-full bg-slate-400 animate-pulse inline-block" />,
     progress: 25,
   },
   parsed: {
     label: 'Parsing...',
-    className:
-      'bg-amber-100 text-amber-700 border-amber-200 dark:bg-amber-950 dark:text-amber-300 dark:border-amber-800',
+    className: 'bg-[#D4AF37]/10 text-[#B4901F] border-[#D4AF37]/30 dark:text-[#D4AF37]',
     icon: <Loader2 className="h-3 w-3 animate-spin inline-block" />,
     progress: 50,
   },
   chunked: {
     label: 'Embedding...',
-    className:
-      'bg-purple-100 text-purple-700 border-purple-200 dark:bg-purple-950 dark:text-purple-300 dark:border-purple-800',
+    className: 'bg-primary/10 text-primary border-primary/20 dark:bg-primary/15 dark:border-primary/30',
     icon: <Loader2 className="h-3 w-3 animate-spin inline-block" />,
     progress: 75,
   },
@@ -82,7 +80,7 @@ export function DocumentCard({ document }: DocumentCardProps) {
         value={config.progress}
         className={cn(
           'h-1',
-          document.status === 'ready' ? '[&>div]:bg-emerald-500' : '[&>div]:bg-blue-500',
+          document.status === 'ready' ? '[&>div]:bg-emerald-500' : '[&>div]:bg-primary',
         )}
       />
     </div>
