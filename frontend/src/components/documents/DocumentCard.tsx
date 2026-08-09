@@ -54,7 +54,7 @@ export function DocumentCard({ document }: DocumentCardProps) {
   const config = STATUS_CONFIG[document.status];
 
   return (
-    <div className="rounded-md border border-border bg-muted/50 p-2.5 flex flex-col gap-2">
+    <div className="rounded-md border border-border bg-secondary p-2.5 flex flex-col gap-2">
       {/* Top row: icon + name + size */}
       <div className="flex items-start gap-2">
         <FileText className="h-4 w-4 shrink-0 text-muted-foreground mt-0.5" />

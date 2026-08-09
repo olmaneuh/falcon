@@ -12,13 +12,13 @@ export function Sidebar() {
   const readyCount = documents.filter((d) => d.status === 'ready').length;
 
   return (
-    <aside className="w-72 shrink-0 flex flex-col border-r border-border bg-muted/30 overflow-hidden">
+    <aside className="w-72 shrink-0 flex flex-col border-r border-border bg-muted/80 overflow-hidden">
       {/* Header */}
       <div className="h-14 flex items-center px-4 gap-2 border-b border-border shrink-0">
         <span className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
           Active Context
         </span>
-        <Badge variant="secondary" className="text-xs px-1.5 py-0">
+        <Badge variant="secondary" className="border border-border text-xs px-1.5 py-0">
           {readyCount}
         </Badge>
       </div>
