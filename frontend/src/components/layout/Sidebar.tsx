@@ -8,17 +8,17 @@ import { UploadZone } from '@/components/documents/UploadZone';
 import { useDocumentIngestion } from '@/hooks/useDocumentIngestion';
 
 export function Sidebar() {
-  const { documents, addDocuments, removeDocument } = useDocumentIngestion();
+  const { documents, addDocuments } = useDocumentIngestion();
   const readyCount = documents.filter((d) => d.status === 'ready').length;
 
   return (
-    <aside className="w-72 shrink-0 flex flex-col border-r border-border bg-muted/30 overflow-hidden">
+    <aside className="w-72 shrink-0 flex flex-col border-r border-border bg-muted/80 overflow-hidden">
       {/* Header */}
-      <div className="h-14 flex items-center px-4 gap-2 border-b border-border shrink-0">
+      <div className="h-20 flex items-center px-4 gap-2 border-b border-border shrink-0">
         <span className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
           Active Context
         </span>
-        <Badge variant="secondary" className="text-xs px-1.5 py-0">
+        <Badge variant="secondary" className="border border-border text-xs px-1.5 py-0">
           {readyCount}
         </Badge>
       </div>
@@ -33,14 +33,14 @@ export function Sidebar() {
         ) : (
           <div className="p-3 flex flex-col gap-2">
             {documents.map((doc) => (
-              <DocumentCard key={doc.id} document={doc} onDelete={removeDocument} />
+              <DocumentCard key={doc.id} document={doc} />
             ))}
           </div>
         )}
       </ScrollArea>
 
       {/* Upload footer */}
-      <div className="p-3 border-t border-border shrink-0">
+      <div className="p-4 border-t border-border shrink-0">
         <UploadZone onFilesSelected={addDocuments} />
       </div>
     </aside>
