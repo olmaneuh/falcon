@@ -22,27 +22,28 @@ const STATUS_CONFIG: Record<
 > = {
   uploaded: {
     label: 'Uploaded',
-    className:
-      'bg-slate-100 text-slate-600 border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700',
-    icon: <span className="h-1.5 w-1.5 rounded-full bg-slate-400 animate-pulse inline-block" />,
+    className: 'bg-muted text-muted-foreground border-border',
+    icon: (
+      <span className="h-1.5 w-1.5 rounded-full bg-muted-foreground animate-pulse inline-block" />
+    ),
     progress: 25,
   },
   parsed: {
     label: 'Parsing...',
-    className: 'bg-[#D4AF37]/10 text-[#B4901F] border-[#D4AF37]/30 dark:text-[#D4AF37]',
+    className: 'bg-gold/10 text-gold-foreground border-gold/30',
     icon: <Loader2 className="h-3 w-3 animate-spin inline-block" />,
     progress: 50,
   },
   chunked: {
     label: 'Embedding...',
-    className: 'bg-primary/10 text-primary border-primary/20 dark:bg-primary/15 dark:border-primary/30',
+    className:
+      'bg-primary/10 text-primary border-primary/20 dark:bg-primary/15 dark:border-primary/30',
     icon: <Loader2 className="h-3 w-3 animate-spin inline-block" />,
     progress: 75,
   },
   ready: {
     label: 'Index Ready',
-    className:
-      'bg-emerald-100 text-emerald-700 border-emerald-200 dark:bg-emerald-950 dark:text-emerald-300 dark:border-emerald-800',
+    className: 'bg-success/20 text-success border-success/30',
     icon: <CheckCircle2 className="h-3 w-3 inline-block" />,
     progress: 100,
   },
@@ -80,7 +81,7 @@ export function DocumentCard({ document }: DocumentCardProps) {
         value={config.progress}
         className={cn(
           'h-1',
-          document.status === 'ready' ? '[&>div]:bg-emerald-500' : '[&>div]:bg-primary',
+          document.status === 'ready' ? '[&>div]:bg-success' : '[&>div]:bg-primary',
         )}
       />
     </div>

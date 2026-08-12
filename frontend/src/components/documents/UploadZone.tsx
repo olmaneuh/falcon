@@ -18,22 +18,22 @@ export function UploadZone({ onFilesSelected }: UploadZoneProps) {
     if (pdfs.length > 0) onFilesSelected(pdfs);
   }
 
-  function handleDragOver(e: React.DragEvent<HTMLDivElement>) {
+  function handleDragOver(e: React.DragEvent<HTMLButtonElement>) {
     e.preventDefault();
     setIsDragging(true);
   }
 
-  function handleDragEnter(e: React.DragEvent<HTMLDivElement>) {
+  function handleDragEnter(e: React.DragEvent<HTMLButtonElement>) {
     e.preventDefault();
     setIsDragging(true);
   }
 
-  function handleDragLeave(e: React.DragEvent<HTMLDivElement>) {
+  function handleDragLeave(e: React.DragEvent<HTMLButtonElement>) {
     e.preventDefault();
     setIsDragging(false);
   }
 
-  function handleDrop(e: React.DragEvent<HTMLDivElement>) {
+  function handleDrop(e: React.DragEvent<HTMLButtonElement>) {
     e.preventDefault();
     setIsDragging(false);
     handleFiles(e.dataTransfer.files);
@@ -50,38 +50,38 @@ export function UploadZone({ onFilesSelected }: UploadZoneProps) {
   }
 
   return (
-    <div
-      role="button"
-      tabIndex={0}
-      aria-label="Upload PDF files"
-      className={cn(
-        'h-20 flex flex-col items-center justify-center gap-1 rounded-md border border-dashed transition-colors cursor-pointer select-none',
-        isDragging
-          ? 'border-primary bg-primary/5 text-primary'
-          : 'border-border text-muted-foreground hover:border-primary/50 hover:text-foreground',
-      )}
-      onDragOver={handleDragOver}
-      onDragEnter={handleDragEnter}
-      onDragLeave={handleDragLeave}
-      onDrop={handleDrop}
-      onClick={handleClick}
-      onKeyDown={(e) => {
-        if (e.key === 'Enter' || e.key === ' ') handleClick();
-      }}
-    >
+    <>
       <input
         ref={inputRef}
         type="file"
         accept=".pdf"
         multiple
+        tabIndex={-1}
+        aria-hidden="true"
         className="hidden"
         onChange={handleChange}
       />
-      <Upload className="h-5 w-5" />
-      <span className="text-xs font-medium">Drop PDFs here or click to browse</span>
-      <span className="text-[10px] text-muted-foreground">
-        PDF files only · Multiple files supported
-      </span>
-    </div>
+      <button
+        type="button"
+        aria-label="Upload PDF files"
+        className={cn(
+          'w-full min-h-20 flex flex-col items-center justify-center gap-1 rounded-md border border-dashed px-3 py-2 text-center transition-colors cursor-pointer select-none',
+          isDragging
+            ? 'border-primary bg-primary/5 text-primary'
+            : 'border-border text-muted-foreground hover:border-primary/50 hover:text-foreground',
+        )}
+        onDragOver={handleDragOver}
+        onDragEnter={handleDragEnter}
+        onDragLeave={handleDragLeave}
+        onDrop={handleDrop}
+        onClick={handleClick}
+      >
+        <Upload className="h-5 w-5" />
+        <span className="text-xs font-medium">Drop PDFs here or click to browse</span>
+        <span className="text-[10px] text-muted-foreground">
+          PDF files only · Multiple files supported
+        </span>
+      </button>
+    </>
   );
 }

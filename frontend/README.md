@@ -5,14 +5,14 @@ Financial Analysis Copilot for Organizations — Frontend application.
 ## Stack
 
 | Layer           | Technology                                   |
-| --------------- | --------------------------------------------- |
+| --------------- | -------------------------------------------- |
 | Framework       | Next.js 16 (App Router)                      |
 | Language        | TypeScript                                   |
 | Styling         | Tailwind CSS + shadcn/ui                     |
 | Typography      | Inter (sans) + JetBrains Mono (numeric/mono) |
 | Icons           | lucide-react                                 |
 | Theme           | next-themes (dark mode default)              |
-| Package Manager | npm                                           |
+| Package Manager | npm                                          |
 
 ## Quick Start
 

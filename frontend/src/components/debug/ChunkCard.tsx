@@ -1,4 +1,5 @@
 import type { RetrievalChunk } from '@/lib/types';
+import { Card } from '@/components/ui/card';
 
 interface ChunkCardProps {
   chunk: RetrievalChunk;
@@ -6,14 +7,14 @@ interface ChunkCardProps {
 }
 
 function scoreColor(score: number): string {
-  if (score >= 0.85) return 'bg-emerald-500';
-  if (score >= 0.7) return 'bg-amber-500';
-  return 'bg-red-500';
+  if (score >= 0.85) return 'bg-success';
+  if (score >= 0.7) return 'bg-warning';
+  return 'bg-destructive';
 }
 
 export function ChunkCard({ chunk, rank }: ChunkCardProps) {
   return (
-    <div className="bg-muted/50 rounded-md border border-border p-3 space-y-2">
+    <Card className="p-3 space-y-2">
       <div className="flex items-center gap-2 text-xs text-muted-foreground">
         <span className="font-medium">#{rank}</span>
         <span className="truncate">{chunk.documentName}</span>
@@ -36,6 +37,6 @@ export function ChunkCard({ chunk, rank }: ChunkCardProps) {
           />
         </div>
       </div>
-    </div>
+    </Card>
   );
 }

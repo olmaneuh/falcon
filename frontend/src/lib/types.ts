@@ -50,7 +50,6 @@ export interface KeyMetric {
   label: string;
   value: string;
   period: string;
-  unit?: string;
 }
 
 export interface BriefClaim {

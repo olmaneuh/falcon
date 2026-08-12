@@ -38,7 +38,7 @@ export function VectorScoreTable({ chunks }: VectorScoreTableProps) {
               </TableCell>
               <TableCell className="text-xs truncate max-w-[120px]">{chunk.documentName}</TableCell>
               <TableCell
-                className={`text-xs text-right font-mono ${isTop ? 'font-bold text-emerald-600 dark:text-emerald-400' : ''}`}
+                className={`text-xs text-right font-mono ${isTop ? 'font-bold text-success' : ''}`}
               >
                 {chunk.score.toFixed(2)}
               </TableCell>

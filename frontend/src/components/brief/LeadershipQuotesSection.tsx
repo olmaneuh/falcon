@@ -12,7 +12,7 @@ export function LeadershipQuotesSection({ quotes }: LeadershipQuotesSectionProps
     <BriefSection title="Leadership Quotes" icon={<Quote className="h-4 w-4" />}>
       <div className="flex flex-col gap-6">
         {quotes.map((q, i) => (
-          <blockquote key={i} className="border-l-4 border-primary pl-4 py-2">
+          <blockquote key={i} className="border-l-2 border-gold pl-4 py-2">
             <p className="text-sm italic leading-relaxed">
               <CitationExplorer claim={q.quote} />
             </p>

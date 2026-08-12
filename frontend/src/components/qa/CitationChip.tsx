@@ -13,20 +13,12 @@ export function CitationChip({ citation, index }: CitationChipProps) {
   const [expanded, setExpanded] = useState(false);
 
   return (
-    <div
-      role="button"
-      tabIndex={0}
+    <button
+      type="button"
       onClick={() => setExpanded((prev) => !prev)}
-      onKeyDown={(e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          setExpanded((prev) => !prev);
-        }
-      }}
       className={cn(
-        'rounded-full px-2.5 py-1 text-xs cursor-pointer',
-        'bg-slate-100 text-slate-600 hover:bg-slate-200',
-        'dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700',
+        'rounded-full px-2.5 py-1 text-xs cursor-pointer text-left',
+        'bg-muted text-muted-foreground hover:bg-muted/70',
         'transition-colors inline-block',
       )}
     >
@@ -45,11 +37,11 @@ export function CitationChip({ citation, index }: CitationChipProps) {
               — p.{citation.page}, {citation.section}
             </span>
           </div>
-          <blockquote className="border-l-2 border-[#D4AF37] pl-4 italic text-muted-foreground">
+          <blockquote className="border-l-2 border-gold pl-4 italic text-muted-foreground">
             &ldquo;{citation.paragraphQuote}&rdquo;
           </blockquote>
         </div>
       )}
-    </div>
+    </button>
   );
 }

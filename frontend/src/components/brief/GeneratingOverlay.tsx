@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { Loader2, CheckCircle2, Circle, Loader } from 'lucide-react';
+import { Card } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
 
 type NodeState = 'pending' | 'running' | 'complete';
@@ -60,10 +61,7 @@ export function GeneratingOverlay() {
       {/* Node progress */}
       <div className="flex flex-col gap-3 w-full max-w-xs">
         {nodes.map((node) => (
-          <div
-            key={node.label}
-            className="flex items-center gap-3 bg-muted/30 rounded-lg border border-border px-4 py-3 text-sm"
-          >
+          <Card key={node.label} className="flex items-center gap-3 px-4 py-3 text-sm">
             {node.state === 'pending' && (
               <Circle className="h-4 w-4 text-muted-foreground shrink-0" />
             )}
@@ -71,7 +69,7 @@ export function GeneratingOverlay() {
               <Loader className="h-4 w-4 text-primary animate-spin shrink-0" />
             )}
             {node.state === 'complete' && (
-              <CheckCircle2 className="h-4 w-4 text-green-500 shrink-0" />
+              <CheckCircle2 className="h-4 w-4 text-success shrink-0" />
             )}
             <span
               className={cn(
@@ -87,9 +85,9 @@ export function GeneratingOverlay() {
               <span className="ml-auto text-xs text-primary">Running</span>
             )}
             {node.state === 'complete' && (
-              <span className="ml-auto text-xs text-green-500">Done</span>
+              <span className="ml-auto text-xs text-success">Done</span>
             )}
-          </div>
+          </Card>
         ))}
       </div>
     </div>

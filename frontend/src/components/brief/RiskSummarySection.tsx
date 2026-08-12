@@ -10,9 +10,9 @@ interface RiskSummarySectionProps {
 }
 
 const CATEGORY_CLASSES: Record<BriefRisk['category'], string> = {
-  Operational: 'bg-amber-500/15 text-amber-600 border-amber-500/30 dark:text-amber-400',
+  Operational: 'bg-warning/15 text-warning border-warning/30',
   Market: 'bg-blue-500/15 text-blue-600 border-blue-500/30 dark:text-blue-400',
-  Regulatory: 'bg-red-500/15 text-red-600 border-red-500/30 dark:text-red-400',
+  Regulatory: 'bg-destructive/15 text-destructive border-destructive/30',
 };
 
 export function RiskSummarySection({ risks }: RiskSummarySectionProps) {
