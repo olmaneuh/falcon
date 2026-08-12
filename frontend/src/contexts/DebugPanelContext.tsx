@@ -7,7 +7,6 @@ import { MOCK_DEBUG_DATA } from '@/lib/mock-data';
 
 interface DebugPanelContextValue {
   isOpen: boolean;
-  open: () => void;
   close: () => void;
   toggle: () => void;
   debugData: DebugData | null;
@@ -20,12 +19,11 @@ export function DebugPanelProvider({ children }: { children: ReactNode }) {
   const [isOpen, setIsOpen] = useState(false);
   const [debugData, setDebugData] = useState<DebugData | null>(MOCK_DEBUG_DATA);
 
-  const open = useCallback(() => setIsOpen(true), []);
   const close = useCallback(() => setIsOpen(false), []);
   const toggle = useCallback(() => setIsOpen((prev) => !prev), []);
 
   return (
-    <DebugPanelContext.Provider value={{ isOpen, open, close, toggle, debugData, setDebugData }}>
+    <DebugPanelContext.Provider value={{ isOpen, close, toggle, debugData, setDebugData }}>
       {children}
     </DebugPanelContext.Provider>
   );

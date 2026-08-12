@@ -23,7 +23,7 @@ export function NavLinks() {
             className={cn(
               'px-2 sm:px-3 py-1.5 text-sm font-medium transition-colors rounded-sm',
               isActive
-                ? 'text-foreground border-b-2 border-primary pb-[5px]'
+                ? 'text-foreground border-b-2 border-primary pb-1'
                 : 'text-muted-foreground hover:text-foreground',
             )}
           >

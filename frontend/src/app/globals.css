@@ -36,6 +36,14 @@
     --input: 214.3 31.8% 91.4%;
     --ring: 46 65% 52%;
     --radius: 0.375rem;
+    /* Yield Gold #D4AF37 — fixed brand accent, does not shift with theme */
+    --gold: 46 65% 52%;
+    /* Darker gold (#B4901F) for text contrast against gold-tinted backgrounds in light mode */
+    --gold-foreground: 45 71% 41%;
+    /* Confidence Green */
+    --success: 160 84% 39%;
+    /* Warning amber */
+    --warning: 32 95% 44%;
   }
 
   .dark {
@@ -59,6 +67,10 @@
     --border: 220 30% 24%;
     --input: 220 30% 24%;
     --ring: 46 65% 52%;
+    /* Full brightness gold reads fine as text against the dark background */
+    --gold-foreground: 46 65% 52%;
+    --success: 156 72% 67%;
+    --warning: 43 96% 56%;
   }
 
   * {

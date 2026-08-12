@@ -30,7 +30,11 @@ export function ThemeToggle() {
           onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
           aria-label="Toggle theme"
         >
-          {theme === 'dark' ? <Sun className="h-4 w-4" fill="currentColor" /> : <Moon className="h-4 w-4" fill="currentColor" />}
+          {theme === 'dark' ? (
+            <Sun className="h-4 w-4" fill="currentColor" />
+          ) : (
+            <Moon className="h-4 w-4" fill="currentColor" />
+          )}
         </Button>
       </TooltipTrigger>
       <TooltipContent side="bottom">Toggle theme</TooltipContent>

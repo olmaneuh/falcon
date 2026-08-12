@@ -170,18 +170,18 @@ export const MOCK_BRIEF: IntelligenceBrief = {
   ],
 
   keyMetrics: [
-    { label: 'Total Revenue', value: '$90.23B', period: 'Q1 2025', unit: 'USD' },
+    { label: 'Total Revenue', value: '$90.23B', period: 'Q1 2025' },
     { label: 'Revenue Growth YoY', value: '+12%', period: 'Q1 2025' },
-    { label: 'Operating Income', value: '$30.6B', period: 'Q1 2025', unit: 'USD' },
+    { label: 'Operating Income', value: '$30.6B', period: 'Q1 2025' },
     { label: 'Operating Margin', value: '33.9%', period: 'Q1 2025' },
-    { label: 'Net Income', value: '$34.5B', period: 'Q1 2025', unit: 'USD' },
-    { label: 'Diluted EPS', value: '$2.81', period: 'Q1 2025', unit: 'USD' },
-    { label: 'Google Cloud Revenue', value: '$12.26B', period: 'Q1 2025', unit: 'USD' },
+    { label: 'Net Income', value: '$34.5B', period: 'Q1 2025' },
+    { label: 'Diluted EPS', value: '$2.81', period: 'Q1 2025' },
+    { label: 'Google Cloud Revenue', value: '$12.26B', period: 'Q1 2025' },
     { label: 'Cloud Revenue Growth YoY', value: '+28%', period: 'Q1 2025' },
-    { label: 'Free Cash Flow', value: '$18.9B', period: 'Q1 2025', unit: 'USD' },
-    { label: 'Cash & Equivalents', value: '$95.3B', period: 'Q1 2025', unit: 'USD' },
-    { label: 'Capital Expenditures', value: '$17.2B', period: 'Q1 2025', unit: 'USD' },
-    { label: 'FY2024 Total Revenue', value: '$350.0B', period: 'FY2024', unit: 'USD' },
+    { label: 'Free Cash Flow', value: '$18.9B', period: 'Q1 2025' },
+    { label: 'Cash & Equivalents', value: '$95.3B', period: 'Q1 2025' },
+    { label: 'Capital Expenditures', value: '$17.2B', period: 'Q1 2025' },
+    { label: 'FY2024 Total Revenue', value: '$350.0B', period: 'FY2024' },
   ],
 
   driverAnalysis: [
