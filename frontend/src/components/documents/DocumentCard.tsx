@@ -10,13 +10,20 @@ interface DocumentCardProps {
   document: FinancialDocument;
 }
 
+/**
+ * Formats a byte count into a readable size string.
+ *
+ * @param bytes - The file size in bytes.
+ * @returns A formatted string (e.g. "512 B", "2.4 KB", or "5.0 MB").
+ */
 function formatFileSize(bytes: number): string {
   if (bytes < 1024) return `${bytes} B`;
   if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 }
 
-const STATUS_CONFIG: Record<
+// Maps each ingestion status to its badge label, styling, icon, and progress percentage.
+const STATUS_DISPLAY_CONFIG: Record<
   IngestionStatus,
   { label: string; className: string; icon: React.ReactNode; progress: number }
 > = {
@@ -49,12 +56,12 @@ const STATUS_CONFIG: Record<
   },
 };
 
-export function DocumentCard({ document }: DocumentCardProps) {
-  const config = STATUS_CONFIG[document.status];
+export function DocumentCard({ document }: Readonly<DocumentCardProps>) {
+  const displayConfig = STATUS_DISPLAY_CONFIG[document.status];
 
   return (
     <div className="rounded-md border border-border bg-secondary p-2.5 flex flex-col gap-2">
-      {/* Top row: icon + name + size */}
+      {/* Top section: icon + name + size */}
       <div className="flex items-start gap-2">
         <FileText className="h-4 w-4 shrink-0 text-muted-foreground mt-0.5" />
         <div className="flex-1 min-w-0">
@@ -65,20 +72,20 @@ export function DocumentCard({ document }: DocumentCardProps) {
         </div>
       </div>
 
-      {/* Status badge */}
+      {/* Badge */}
       <div className="flex items-center gap-1.5">
         <Badge
           variant="outline"
-          className={cn('text-xs gap-1 py-0 px-1.5 h-5 font-normal', config.className)}
+          className={cn('text-xs gap-1 py-0 px-1.5 h-5 font-normal', displayConfig.className)}
         >
-          {config.icon}
-          {config.label}
+          {displayConfig.icon}
+          {displayConfig.label}
         </Badge>
       </div>
 
       {/* Progress bar */}
       <Progress
-        value={config.progress}
+        value={displayConfig.progress}
         className={cn(
           'h-1',
           document.status === 'ready' ? '[&>div]:bg-success' : '[&>div]:bg-primary',

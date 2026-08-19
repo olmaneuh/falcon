@@ -9,7 +9,7 @@ export interface FinancialDocument {
   filename: string;
   fileSize: number;
   status: IngestionStatus;
-  uploadedAt: string; // ISO-8601
+  uploadedAt: string; // use ISO-8601 date-time standard
 }
 
 // ---------------------------------------------------------------------------
