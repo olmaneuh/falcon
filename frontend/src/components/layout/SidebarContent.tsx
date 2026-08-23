@@ -1,6 +1,6 @@
 'use client';
 
-import { FileX } from 'lucide-react';
+import { FilePlusCorner } from 'lucide-react';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Badge } from '@/components/ui/badge';
 import { DocumentCard } from '@/components/documents/DocumentCard';
@@ -27,7 +27,7 @@ export function SidebarContent() {
       <ScrollArea className="flex-1">
         {documents.length === 0 ? (
           <div className="p-4 flex flex-col items-center justify-center gap-2 h-32 text-muted-foreground">
-            <FileX className="h-6 w-6" />
+            <FilePlusCorner className="h-6 w-6" />
             <p className="text-xs text-center leading-relaxed">Upload PDFs to get started</p>
           </div>
         ) : (
