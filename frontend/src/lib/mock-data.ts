@@ -1,38 +1,4 @@
-import type {
-  FinancialDocument,
-  ChatMessage,
-  QAResponse,
-  IntelligenceBrief,
-  DebugData,
-} from '@/lib/types';
-
-// ---------------------------------------------------------------------------
-// Documents
-// ---------------------------------------------------------------------------
-
-export const MOCK_DOCUMENTS: FinancialDocument[] = [
-  {
-    id: 'doc-001',
-    filename: 'GOOG_10K_2024.pdf',
-    fileSize: 4_823_040,
-    status: 'ready',
-    uploadedAt: '2025-04-01T09:00:00.000Z',
-  },
-  {
-    id: 'doc-002',
-    filename: 'GOOG_Q1_2025_Earnings.pdf',
-    fileSize: 1_245_184,
-    status: 'ready',
-    uploadedAt: '2025-04-30T14:22:00.000Z',
-  },
-  {
-    id: 'doc-003',
-    filename: 'GOOG_Investor_Presentation_2025.pdf',
-    fileSize: 2_097_152,
-    status: 'ready',
-    uploadedAt: '2025-04-30T14:25:00.000Z',
-  },
-];
+import type { ChatMessage, QAResponse, IntelligenceBrief, DebugData } from '@/lib/types';
 
 // ---------------------------------------------------------------------------
 // Q&A — pre-loaded conversation
