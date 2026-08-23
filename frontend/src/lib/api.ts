@@ -62,17 +62,6 @@ export async function getDocumentStatus(docId: string): Promise<DocumentApiResul
 }
 
 /**
- * DELETE /api/v1/documents/{docId}
- * Removes a document from the active context.
- */
-export async function deleteDocument(docId: string): Promise<void> {
-  const res = await fetch(`${BASE_URL}/api/v1/documents/${docId}`, { method: 'DELETE' });
-  if (!res.ok) {
-    throw new Error(`Failed to delete document (${res.status})`);
-  }
-}
-
-/**
  * POST /api/v1/qa
  * Submits a question against the specified documents and returns a structured response.
  */

@@ -7,7 +7,6 @@ import * as api from '@/lib/api';
 interface UseDocumentIngestion {
   documents: FinancialDocument[];
   addDocuments: (files: File[]) => void;
-  removeDocument: (id: string) => void;
 }
 
 const POLL_INTERVAL_MS = 1_500;
@@ -91,14 +90,6 @@ export function useDocumentIngestion(): UseDocumentIngestion {
     [ingestFile],
   );
 
-  const removeDocument = useCallback((id: string) => {
-    stopPolling(id);
-    setDocuments((prev) => prev.filter((d) => d.id !== id));
-    api.deleteDocument(id).catch((err) => {
-      console.error(`Failed to delete document ${id}`, err);
-    });
-  }, [stopPolling]);
-
   // Stop all in-flight polling on unmount
   useEffect(() => {
     const pollers = pollersRef.current;
@@ -107,5 +98,5 @@ export function useDocumentIngestion(): UseDocumentIngestion {
     };
   }, []);
 
-  return { documents, addDocuments, removeDocument };
+  return { documents, addDocuments };
 }

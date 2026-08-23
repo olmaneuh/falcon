@@ -10,22 +10,19 @@ interface SidebarContextValue {
   toggle: () => void;
   documents: ReturnType<typeof useDocumentIngestion>['documents'];
   addDocuments: ReturnType<typeof useDocumentIngestion>['addDocuments'];
-  removeDocument: ReturnType<typeof useDocumentIngestion>['removeDocument'];
 }
 
 const SidebarContext = createContext<SidebarContextValue | null>(null);
 
 export function SidebarProvider({ children }: { children: ReactNode }) {
   const [isOpen, setIsOpen] = useState(false);
-  const { documents, addDocuments, removeDocument } = useDocumentIngestion();
+  const { documents, addDocuments } = useDocumentIngestion();
 
   const close = useCallback(() => setIsOpen(false), []);
   const toggle = useCallback(() => setIsOpen((prev) => !prev), []);
 
   return (
-    <SidebarContext.Provider
-      value={{ isOpen, close, toggle, documents, addDocuments, removeDocument }}
-    >
+    <SidebarContext.Provider value={{ isOpen, close, toggle, documents, addDocuments }}>
       {children}
     </SidebarContext.Provider>
   );

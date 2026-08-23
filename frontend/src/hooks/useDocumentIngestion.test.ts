@@ -5,10 +5,9 @@ import { useDocumentIngestion } from '@/hooks/useDocumentIngestion';
 vi.mock('@/lib/api', () => ({
   uploadDocument: vi.fn(),
   getDocumentStatus: vi.fn(),
-  deleteDocument: vi.fn(),
 }));
 
-import { uploadDocument, getDocumentStatus, deleteDocument } from '@/lib/api';
+import { uploadDocument, getDocumentStatus } from '@/lib/api';
 
 function pdfFile(name: string): File {
   return new File(['content'], name, { type: 'application/pdf' });
@@ -22,8 +21,6 @@ beforeEach(() => {
   vi.useFakeTimers();
   vi.mocked(uploadDocument).mockReset();
   vi.mocked(getDocumentStatus).mockReset();
-  vi.mocked(deleteDocument).mockReset();
-  vi.mocked(deleteDocument).mockResolvedValue(undefined);
 });
 
 afterEach(() => {
@@ -159,43 +156,6 @@ describe('useDocumentIngestion', () => {
       await vi.advanceTimersByTimeAsync(4_500);
     });
     expect(getDocumentStatus).toHaveBeenCalledTimes(callsAfterFailure);
-  });
-
-  it('removing a document stops its polling and calls deleteDocument', async () => {
-    vi.mocked(uploadDocument).mockResolvedValue({
-      docId: 'doc-3',
-      filename: 'report.pdf',
-      status: 'uploaded',
-    });
-    vi.mocked(getDocumentStatus).mockResolvedValue({
-      docId: 'doc-3',
-      filename: 'report.pdf',
-      status: 'parsed',
-    });
-
-    const { result } = renderHook(() => useDocumentIngestion());
-
-    act(() => {
-      result.current.addDocuments([pdfFile('report.pdf')]);
-    });
-
-    await act(async () => {
-      await vi.advanceTimersByTimeAsync(0);
-    });
-
-    act(() => {
-      result.current.removeDocument('doc-3');
-    });
-
-    expect(result.current.documents.find((d) => d.id === 'doc-3')).toBeUndefined();
-    expect(deleteDocument).toHaveBeenCalledWith('doc-3');
-
-    // Advancing timers must not resurrect or mutate anything for the removed doc.
-    await act(async () => {
-      await vi.advanceTimersByTimeAsync(10_000);
-    });
-    expect(result.current.documents.find((d) => d.id === 'doc-3')).toBeUndefined();
-    expect(getDocumentStatus).not.toHaveBeenCalled();
   });
 
   it('clears all pending pollers on unmount without throwing', async () => {
