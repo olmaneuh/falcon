@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { FinancialDocument, IngestionStatus } from '@/lib/types';
-import { MOCK_DOCUMENTS } from '@/lib/mock-data';
+import * as api from '@/lib/api';
 
 interface UseDocumentIngestion {
   documents: FinancialDocument[];
@@ -10,67 +10,100 @@ interface UseDocumentIngestion {
   removeDocument: (id: string) => void;
 }
 
-const STATUS_CHAIN: IngestionStatus[] = ['parsed', 'chunked', 'ready'];
-const STEP_DELAY_MS = 2000;
+const POLL_INTERVAL_MS = 1_500;
 
 export function useDocumentIngestion(): UseDocumentIngestion {
-  const [documents, setDocuments] = useState<FinancialDocument[]>(MOCK_DOCUMENTS);
-  // Map of document id → array of timer IDs for that document's progression chain
-  const timersRef = useRef<Map<string, ReturnType<typeof setTimeout>[]>>(new Map());
+  const [documents, setDocuments] = useState<FinancialDocument[]>([]);
+  // Map of document id → active status-poll interval for that document
+  const pollersRef = useRef<Map<string, ReturnType<typeof setInterval>>>(new Map());
 
-  const clearTimersForDoc = useCallback((id: string) => {
-    const timers = timersRef.current.get(id);
-    if (timers) {
-      timers.forEach(clearTimeout);
-      timersRef.current.delete(id);
+  const stopPolling = useCallback((id: string) => {
+    const interval = pollersRef.current.get(id);
+    if (interval) {
+      clearInterval(interval);
+      pollersRef.current.delete(id);
     }
   }, []);
 
-  const addDocuments = useCallback((files: File[]) => {
-    const newDocs: FinancialDocument[] = files
-      .filter((f) => f.type === 'application/pdf')
-      .map((f) => ({
-        id: crypto.randomUUID(),
-        filename: f.name,
-        fileSize: f.size,
-        status: 'uploaded' as IngestionStatus,
-        uploadedAt: new Date().toISOString(),
-      }));
-
-    if (newDocs.length === 0) return;
-
-    setDocuments((prev) => [...prev, ...newDocs]);
-
-    for (const doc of newDocs) {
-      const docTimers: ReturnType<typeof setTimeout>[] = [];
-
-      STATUS_CHAIN.forEach((nextStatus, index) => {
-        const delay = STEP_DELAY_MS * (index + 1);
-        const timer = setTimeout(() => {
-          setDocuments((prev) =>
-            prev.map((d) => (d.id === doc.id ? { ...d, status: nextStatus } : d)),
-          );
-        }, delay);
-        docTimers.push(timer);
-      });
-
-      timersRef.current.set(doc.id, docTimers);
-    }
+  const updateStatus = useCallback((id: string, status: IngestionStatus) => {
+    setDocuments((prev) => prev.map((d) => (d.id === id ? { ...d, status } : d)));
   }, []);
 
-  const removeDocument = useCallback(
-    (id: string) => {
-      clearTimersForDoc(id);
-      setDocuments((prev) => prev.filter((d) => d.id !== id));
+  const startPolling = useCallback(
+    (docId: string) => {
+      const interval = setInterval(async () => {
+        try {
+          const result = await api.getDocumentStatus(docId);
+          updateStatus(docId, result.status);
+          if (result.status === 'ready') {
+            stopPolling(docId);
+          }
+        } catch (err) {
+          console.error(`Failed to poll status for document ${docId}`, err);
+          stopPolling(docId);
+        }
+      }, POLL_INTERVAL_MS);
+      pollersRef.current.set(docId, interval);
     },
-    [clearTimersForDoc],
+    [stopPolling, updateStatus],
   );
 
-  // Cleanup all timers on unmount
+  const ingestFile = useCallback(
+    async (localId: string, file: File) => {
+      try {
+        const result = await api.uploadDocument(file);
+        setDocuments((prev) =>
+          prev.map((d) => (d.id === localId ? { ...d, id: result.docId, status: result.status } : d)),
+        );
+        if (result.status !== 'ready') {
+          startPolling(result.docId);
+        }
+      } catch (err) {
+        console.error(`Failed to upload document ${file.name}`, err);
+        setDocuments((prev) => prev.filter((d) => d.id !== localId));
+      }
+    },
+    [startPolling],
+  );
+
+  const addDocuments = useCallback(
+    (files: File[]) => {
+      const pdfs = files.filter((f) => f.type === 'application/pdf');
+      if (pdfs.length === 0) return;
+
+      const pending = pdfs.map((file) => ({
+        file,
+        doc: {
+          id: crypto.randomUUID(),
+          filename: file.name,
+          fileSize: file.size,
+          status: 'uploaded' as IngestionStatus,
+          uploadedAt: new Date().toISOString(),
+        } satisfies FinancialDocument,
+      }));
+
+      setDocuments((prev) => [...prev, ...pending.map((p) => p.doc)]);
+
+      pending.forEach(({ file, doc }) => {
+        void ingestFile(doc.id, file);
+      });
+    },
+    [ingestFile],
+  );
+
+  const removeDocument = useCallback((id: string) => {
+    stopPolling(id);
+    setDocuments((prev) => prev.filter((d) => d.id !== id));
+    api.deleteDocument(id).catch((err) => {
+      console.error(`Failed to delete document ${id}`, err);
+    });
+  }, [stopPolling]);
+
+  // Stop all in-flight polling on unmount
   useEffect(() => {
-    const timerMap = timersRef.current;
+    const pollers = pollersRef.current;
     return () => {
-      timerMap.forEach((timers) => timers.forEach(clearTimeout));
+      pollers.forEach((interval) => clearInterval(interval));
     };
   }, []);
 

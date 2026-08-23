@@ -6,13 +6,70 @@
  * with a real `fetch` to `BASE_URL`. The function signatures must not change.
  */
 
-import type { QAResponse, BriefTaskStatus } from '@/lib/types';
+import type { QAResponse, BriefTaskStatus, IngestionStatus } from '@/lib/types';
 import { MOCK_REFUSAL_RESPONSE, MOCK_BRIEF, MOCK_CHAT_MESSAGES } from '@/lib/mock-data';
 
 const BASE_URL = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:8000';
 
 function mockResponse<T>(value: T, delayMs: number): Promise<T> {
   return new Promise((resolve) => setTimeout(() => resolve(value), delayMs));
+}
+
+export interface DocumentApiResult {
+  docId: string;
+  filename: string;
+  status: IngestionStatus;
+}
+
+interface DocumentApiPayload {
+  doc_id: string;
+  filename: string;
+  status: IngestionStatus;
+}
+
+function toDocumentApiResult(payload: DocumentApiPayload): DocumentApiResult {
+  return { docId: payload.doc_id, filename: payload.filename, status: payload.status };
+}
+
+/**
+ * POST /api/v1/documents/upload
+ * Uploads a single PDF and returns the server-assigned document id and initial status.
+ */
+export async function uploadDocument(file: File): Promise<DocumentApiResult> {
+  const formData = new FormData();
+  formData.append('file', file);
+
+  const res = await fetch(`${BASE_URL}/api/v1/documents/upload`, {
+    method: 'POST',
+    body: formData,
+  });
+  if (!res.ok) {
+    throw new Error(`Failed to upload document (${res.status})`);
+  }
+  return toDocumentApiResult(await res.json());
+}
+
+/**
+ * GET /api/v1/documents/{docId}/status
+ * Polls the ingestion status of a single document.
+ */
+export async function getDocumentStatus(docId: string): Promise<DocumentApiResult> {
+  const res = await fetch(`${BASE_URL}/api/v1/documents/${docId}/status`);
+  if (!res.ok) {
+    throw new Error(`Failed to fetch document status (${res.status})`);
+  }
+  return toDocumentApiResult(await res.json());
+}
+
+/**
+ * DELETE /api/v1/documents/{docId}
+ * Removes a document from the active context.
+ */
+export async function deleteDocument(docId: string): Promise<void> {
+  const res = await fetch(`${BASE_URL}/api/v1/documents/${docId}`, { method: 'DELETE' });
+  if (!res.ok) {
+    throw new Error(`Failed to delete document (${res.status})`);
+  }
 }
 
 /**
